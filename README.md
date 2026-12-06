@@ -346,4 +346,4 @@ def execute(self):
 
 ## Autor
 
-Projeto acadêmico desenvolvido para avaliação da disciplina de **Linguagens de Programação**.
+Projeto acadêmico desenvolvido para avaliação da disciplina de **Linguagens de Programação** usando o padrão OBSERVER disponivel no site: https://refactoring.guru/design-patterns/observer
