@@ -344,6 +344,6 @@ def execute(self):
 
 ---
 
-## Autor
+## Autor - Régis Delano
 
-Projeto acadêmico desenvolvido para avaliação da disciplina de **Linguagens de Programação** usando o padrão OBSERVER disponivel no site: https://refactoring.guru/design-patterns/observer
+Projeto acadêmico desenvolvido para avaliação da disciplina de **Linguagens de Programação do Curso de Eng. de Dados da Unifor - Prof. Alex Lima** usando o padrão OBSERVER disponivel no site: https://refactoring.guru/design-patterns/observer
