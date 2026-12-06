@@ -1,0 +1,46 @@
+# Hooks de qualidade executados automaticamente a cada "git commit".
+# Documentação: https://pre-commit.com
+#
+# Instalação (uma vez por clone):
+#   pip install pre-commit
+#   pre-commit install
+#
+# Executar em todos os arquivos manualmente:
+#   pre-commit run --all-files
+
+default_language_version:
+  python: python3
+
+repos:
+
+  # Higiene geral dos arquivos
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: ^(data|logs)/
+      - id: end-of-file-fixer
+        exclude: ^(data|logs)/
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+
+  # Lint do código Python (também corrige o que for possível)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        # Regras fixas (erros de sintaxe, imports e variáveis não usados),
+        # para o resultado não mudar entre versões do ruff.
+        args: ["--select=E4,E7,E9,F", "--fix"]
+
+  # Integração com o DVC: dados ficam no DVC, não no Git
+  - repo: local
+    hooks:
+      - id: dados-via-dvc
+        name: dados em data/ devem ser versionados com DVC
+        language: fail
+        entry: 'Use "dvc add <arquivo>" em vez de "git add" para os CSV de data/'
+        files: ^data/.*\.csv$
