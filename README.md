@@ -57,8 +57,7 @@ Uma loja especializada em produtos Apple deseja notificar seus clientes quando u
 ```text
 projetorefactoring/
 ├── data/
-│   ├── clientes.csv        # entrada (10.000 registros)
-│   ├── clientes.csv.dvc    # ponteiro DVC da entrada (versionado no Git)
+│   ├── clientes.csv        # entrada (10.000 registros, versionada no Git)
 │   ├── stage.csv           # gerado pela Extração
 │   └── output.csv          # gerado pela Transformação
 ├── logs/
@@ -90,6 +89,13 @@ projetorefactoring/
 ---
 
 ## Instalação no Windows
+
+### Baixar o projeto
+
+```cmd
+git clone https://github.com/SEU_USUARIO/projetorefactoring.git
+cd projetorefactoring
+```
 
 ### 1. Criar ambiente virtual
 
@@ -233,15 +239,14 @@ ou
 py -m pip install dvc pre-commit
 ```
 
-Inicialize o Git e o DVC e registre o arquivo de entrada:
+Inicialize o Git e o DVC:
 
 ```cmd
 git init
 dvc init
-dvc add data/clientes.csv
 ```
 
-O `dvc add` cria o ponteiro `data/clientes.csv.dvc` (vai para o Git) e coloca o CSV no `.gitignore` (os dados ficam fora do Git).
+O arquivo de entrada `data/clientes.csv` fica no Git. Os arquivos gerados pela pipeline (`stage.csv` e `output.csv`) são controlados pelo DVC e ficam fora do Git (`data/.gitignore`).
 
 ### Uso
 
@@ -254,10 +259,6 @@ dvc status     # mostra o que mudou
 Saída esperada do `dvc dag`:
 
 ```text
-+-----------------------+
-| data/clientes.csv.dvc |
-+-----------------------+
-            *
 +---------+
 | extrair |
 +---------+
@@ -274,7 +275,7 @@ Saída esperada do `dvc dag`:
 Versione os metadados no Git:
 
 ```cmd
-git add dvc.yaml dvc.lock data/.gitignore data/clientes.csv.dvc .dvc .dvcignore
+git add dvc.yaml dvc.lock data/.gitignore .dvc .dvcignore
 git commit -m "Versiona pipeline com DVC"
 ```
 
@@ -302,7 +303,7 @@ O arquivo `.pre-commit-config.yaml` executa verificações automáticas a cada `
 | `check-merge-conflict` | bloqueia commit com marcadores de conflito |
 | `check-added-large-files` | bloqueia arquivos maiores que 1 MB |
 | `ruff-check` | lint do Python: erros de sintaxe, imports e variáveis não usados |
-| `dados-via-dvc` | impede commit dos CSV de `data/` no Git (devem usar `dvc add`) |
+| `dados-via-dvc` | impede o commit de `stage.csv` e `output.csv` (gerados pela pipeline) no Git |
 
 Os arquivos de `data/` e `logs/` são ignorados pelos hooks de formatação.
 

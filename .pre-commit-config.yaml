@@ -36,11 +36,11 @@ repos:
         # para o resultado não mudar entre versões do ruff.
         args: ["--select=E4,E7,E9,F", "--fix"]
 
-  # Integração com o DVC: dados ficam no DVC, não no Git
+  # Integração com o DVC: arquivos gerados pela pipeline ficam no DVC, não no Git
   - repo: local
     hooks:
       - id: dados-via-dvc
-        name: dados em data/ devem ser versionados com DVC
+        name: arquivos gerados em data/ ficam no DVC, não no Git
         language: fail
-        entry: 'Use "dvc add <arquivo>" em vez de "git add" para os CSV de data/'
-        files: ^data/.*\.csv$
+        entry: 'stage.csv e output.csv são gerados pela pipeline (dvc repro); não os envie ao Git'
+        files: ^data/(stage|output)\.csv$
