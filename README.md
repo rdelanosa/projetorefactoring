@@ -93,7 +93,7 @@ projetorefactoring/
 ### Baixar o projeto
 
 ```cmd
-git clone https://github.com/SEU_USUARIO/projetorefactoring.git
+git clone https://github.com/rdelanosa/projetorefactoring
 cd projetorefactoring
 ```
 
