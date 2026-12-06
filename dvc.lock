@@ -1,0 +1,81 @@
+schema: '2.0'
+stages:
+  extrair:
+    cmd: python src/main.py extrair
+    deps:
+    - path: data/clientes.csv
+      hash: md5
+      md5: 864821220ff49ea4ecfa884155832f61
+      size: 581380
+    - path: src/config.py
+      hash: md5
+      md5: 89b5f826e55df9c9d03be3bf67b354d5
+      size: 487
+    - path: src/main.py
+      hash: md5
+      md5: 251ed50e77c99c8dc5c639da11663068
+      size: 1402
+    - path: src/tasks/extrair.py
+      hash: md5
+      md5: 549abe9587df78d7d33cb9922bbe129e
+      size: 1157
+    outs:
+    - path: data/stage.csv
+      hash: md5
+      md5: 864821220ff49ea4ecfa884155832f61
+      size: 581380
+  transformar:
+    cmd: python src/main.py transformar
+    deps:
+    - path: data/stage.csv
+      hash: md5
+      md5: 864821220ff49ea4ecfa884155832f61
+      size: 581380
+    - path: src/config.py
+      hash: md5
+      md5: 89b5f826e55df9c9d03be3bf67b354d5
+      size: 487
+    - path: src/main.py
+      hash: md5
+      md5: 251ed50e77c99c8dc5c639da11663068
+      size: 1402
+    - path: src/tasks/transformar.py
+      hash: md5
+      md5: c1b9cdfb19b11b7b5f104449c5fc6304
+      size: 1016
+    outs:
+    - path: data/output.csv
+      hash: md5
+      md5: 4656afc2757bd34772834121079ca84f
+      size: 364303
+  carregar:
+    cmd: python src/main.py carregar
+    deps:
+    - path: data/output.csv
+      hash: md5
+      md5: 4656afc2757bd34772834121079ca84f
+      size: 364303
+    - path: src/config.py
+      hash: md5
+      md5: 89b5f826e55df9c9d03be3bf67b354d5
+      size: 487
+    - path: src/main.py
+      hash: md5
+      md5: 251ed50e77c99c8dc5c639da11663068
+      size: 1402
+    - path: src/observer/cliente.py
+      hash: md5
+      md5: fb84f83bc9bf70ef24f1a7d7910783e3
+      size: 782
+    - path: src/observer/observer.py
+      hash: md5
+      md5: bbc507e0fb575eb17d293d03c69e358d
+      size: 131
+    - path: src/observer/produto_apple.py
+      hash: md5
+      md5: cdfcf70adf32d604e4489a2e1daca384
+      size: 605
+    - path: src/tasks/carregar.py
+      hash: md5
+      md5: c0bd9ccc21970dd9a584241a4c3618d5
+      size: 711

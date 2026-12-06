@@ -1,0 +1,45 @@
+# Pipeline de dados versionada com DVC.
+# Cada etapa chama a mesma pipeline Python, executando uma tarefa por vez:
+#   python src/main.py <tarefa>
+#
+# Fluxo:  data/clientes.csv -> extrair -> data/stage.csv
+#                           -> transformar -> data/output.csv
+#                           -> carregar (notificações via Observer)
+#
+# Uso:
+#   dvc repro        executa só as etapas cujo código ou dados mudaram
+#   dvc dag          mostra o grafo das etapas
+#   dvc status       mostra o que está desatualizado
+
+stages:
+
+  extrair:
+    cmd: python src/main.py extrair
+    deps:
+      - data/clientes.csv
+      - src/main.py
+      - src/config.py
+      - src/tasks/extrair.py
+    outs:
+      - data/stage.csv
+
+  transformar:
+    cmd: python src/main.py transformar
+    deps:
+      - data/stage.csv
+      - src/main.py
+      - src/config.py
+      - src/tasks/transformar.py
+    outs:
+      - data/output.csv
+
+  carregar:
+    cmd: python src/main.py carregar
+    deps:
+      - data/output.csv
+      - src/main.py
+      - src/config.py
+      - src/tasks/carregar.py
+      - src/observer/cliente.py
+      - src/observer/observer.py
+      - src/observer/produto_apple.py
