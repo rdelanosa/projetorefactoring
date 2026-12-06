@@ -108,7 +108,7 @@ py -m venv venv
 ### 2. Ativar ambiente virtual
 
 ```cmd
-venv\Scripts\activate
+venv\Scripts\activate.bat
 ```
 
 ### 3. Instalar dependências
